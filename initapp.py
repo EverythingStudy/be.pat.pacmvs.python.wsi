@@ -133,12 +133,12 @@ app.config['REDIS']['db'] = content['redis']['db']
 app.config['REDIS']['password'] = content['redis']['password']
 
 # RabbitMQ
-# content['rabbitmq']['host']
-# content['rabbitmq']['port']
-# content['rabbitmq']['username']
-# content['rabbitmq']['password']
-# content['rabbitmq']['listenerSimpleAcknowledgeMode']  # 手动提交消息
-# content['rabbitmq']['listenerDirectAcknowledgeMode']  # 手动提交消息
+content['rabbitmq']['host']
+content['rabbitmq']['port']
+content['rabbitmq']['username']
+content['rabbitmq']['password']
+content['rabbitmq']['listenerSimpleAcknowledgeMode']  # 手动提交消息
+content['rabbitmq']['listenerDirectAcknowledgeMode']  # 手动提交消息
 
 # openSlide相关配置
 content['openslide']['imgSize']  # 切割的图片像素
