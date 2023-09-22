@@ -40,12 +40,13 @@ CMD ldconfig
 
 # 在镜像容器中执行命令
 #RUN pip install Flask && pip install uwsgi -i https://pypi.tuna.tsinghua.edu.cn/simple/
-RUN pip install Flask -i https://mirrors.aliyun.com/pypi/simple
+COPY requirements/requirements.txt  /tmp/requirements.txt
+RUN pip install -r /tmp/requirements.txt -i https://mirrors.aliyun.com/pypi/simple
+RUN pip install Flask -i https://pypi.tuna.tsinghua.edu.cn/simple
 RUN pip install uwsgi -i https://mirrors.aliyun.com/pypi/simple
 
 
-COPY requirements/requirements.txt  /tmp/requirements.txt
-RUN pip install -r /tmp/requirements.txt -i https://mirrors.aliyun.com/pypi/simple
+
 #RUN pip install -r requirements/requirements.txt -i https://mirrors.aliyun.com/pypi/simple
 
 #CMD ["/usr/local/bin/uwsgi", "--http", ":5000", "--wsgi-file", "main.py", "--processes", "4"]
