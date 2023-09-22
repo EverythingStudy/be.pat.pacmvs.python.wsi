@@ -39,7 +39,7 @@ from initapp import app,db
 ```
 或
 
-```angular2html
+```angular2html 
 ENV=dev FLASK_APP=initapp.py flask shell
 ```
 
