@@ -1,6 +1,6 @@
 # -*-coding: utf-8 -*-
 """
-测试环境
+预生产环境
 """
 from .base import ConfigBase
 
