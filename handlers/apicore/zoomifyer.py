@@ -180,7 +180,7 @@ class Zoomifyer(object):
             }
         # 转换为json对象
         slice_info = json.dumps(slice_info)        
-        return slice_info    
+        return slice_info   
      
     
     # def get_properties_csv(self,image_name):
