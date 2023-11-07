@@ -167,6 +167,17 @@ class Zoomifyer(object):
                 "scanner_model": scanner_model,
                 "scanner_number": properties.get('aperio.ScanScope ID',None),            
             }
+
+        elif self.image_format == '.mrxs': 
+            slice_info = {
+                "scan_area_x":scan_area_x,
+                "scan_area_y":scan_area_y,
+                "image_width":self.slide.dimensions[0],
+                "image_height":self.slide.dimensions[1],
+                "resolution_x":resolution_x,
+                "resolution_y":resolution_y,
+                "source_lens": "40",
+            }
         # 转换为json对象
         slice_info = json.dumps(slice_info)        
         return slice_info    
