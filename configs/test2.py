@@ -22,15 +22,15 @@ class Config(ConfigBase):
     }
 
     SQLALCHEMY_TRACK_MODIFICATIONS = True
-    SQLALCHEMY_DATABASE_URI = 'mysql://shengtong:shengtong@192.168.63.168:3306/TestPathlledics?charset=utf8mb4'
+    SQLALCHEMY_DATABASE_URI = 'mysql://shengtong:shengtong@192.168.160.105:3306/TestPathlledics?charset=utf8mb4'
     SQLALCHEMY_BINDS = {
-        'staitech-cloud': 'mysql://shengtong:shengtong@192.168.63.168:3306/TestPathlledics?charset=utf8mb4'
+        'staitech-cloud': 'mysql://shengtong:shengtong@192.168.160.105:3306/TestPathlledics?charset=utf8mb4'
     }
 
     SQLALCHEMY_ECHO = True
 
     MYSQL = {
-        'HOST': '192.168.63.168:3306',
+        'HOST': '192.168.160.105:3306',
         'USER': 'shengtong',
         'PASSWORD': 'shengtong'
     }

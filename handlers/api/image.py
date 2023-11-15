@@ -23,6 +23,12 @@ from flask_cachecontrol import cache
 import socket
 import os
 
+
+@app.route('/check')
+def check():
+    return "123"
+
+
 @app.route('/ip')
 def hello_guys():
     ip = socket.gethostbyname(socket.gethostname())
