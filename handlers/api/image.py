@@ -236,7 +236,7 @@ def zoomify_slide_gam(image_id, gam, image_table, tileGroup, tier, col, row, for
         zoom = Zoomifyer(image_path)
 
         # 获取tile_pixel
-        resp_pixel = zoom.get_tile(tier, col, row)
+        resp_pixel = zoom.get_tile(tier, col, row, color_enhance)
 
         if format == 'jpg':
             format = 'jpeg'
@@ -300,7 +300,7 @@ def zoomify_slide_gam_inv(image_id, gam,image_table, tileGroup, tier, col, row, 
         zoom = Zoomifyer(image_path)
 
         # 获取tile_pixel
-        resp_pixel = zoom.get_tile(tier, col, row)
+        resp_pixel = zoom.get_tile(tier, col, row, color_enhance)
 
         if format == 'jpg':
             format = 'jpeg'
