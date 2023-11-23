@@ -86,7 +86,7 @@ class Zoomifyer(object):
         self.tile = tile_pixel
         # 将tile_pixel转换为tile_byte        
 
-        if color_enhance == 1 and self.image_format.lower() == ".svs":
+        if color_enhance == 1 and self.image_format.lower() in (".svs", ".stsvs"):
             with tifffile.TiffFile(self.image_path) as tif:
                 tag = tif.pages[0].tags[34675]
                 f = BytesIO(tag.value)
