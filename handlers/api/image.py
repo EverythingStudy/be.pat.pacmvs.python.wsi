@@ -200,7 +200,7 @@ def zoomify_slide(image_id, image_table, tileGroup, tier, col, row, format):
         return "Zoomifyer process error"
 
 
-@app.route('/showTileGam/<int:image_table>/<int:image_id>/<gam>/<tileGroup>/<int:tier>-<int:col>-<int:row>.<format>', methods=["GET"])
+@app.route('/showTileGam/<int:image_table>/<int:image_id>/<gam>/<color_enhance>/<tileGroup>/<int:tier>-<int:col>-<int:row>.<format>', methods=["GET"])
 @cache(max_age=3600, public=True)
 def zoomify_slide_gam(image_id, gam, image_table, tileGroup, tier, col, row, format):
     try:
@@ -214,6 +214,7 @@ def zoomify_slide_gam(image_id, gam, image_table, tileGroup, tier, col, row, for
         gamma = float(gam)
         format = format.lower()
         image_id = int(image_id)
+        color_enhance = int(color_enhance)
         # debug_logger.info(f"0:{image_id}-{tier}-{col}-{row}")
     except:
         return json_response(CME.ERROR_PARAMS_INVALID)
@@ -235,7 +236,7 @@ def zoomify_slide_gam(image_id, gam, image_table, tileGroup, tier, col, row, for
         zoom = Zoomifyer(image_path)
 
         # 获取tile_pixel
-        resp_pixel = zoom.get_tile(tier, col, row)
+        resp_pixel = zoom.get_tile(tier, col, row, color_enhance)
 
         if format == 'jpg':
             format = 'jpeg'
@@ -263,7 +264,7 @@ def zoomify_slide_gam(image_id, gam, image_table, tileGroup, tier, col, row, for
         return "Zoomifyer process error"
 
 # tb_sub_image 2 , tb_image  1
-@app.route('/showTileGamInv/<int:image_table>/<int:image_id>/<gam>/<tileGroup>/<int:tier>-<int:col>-<int:row>.<format>', methods=["GET"])
+@app.route('/showTileGamInv/<int:image_table>/<int:image_id>/<gam>/<color_enhance>/<tileGroup>/<int:tier>-<int:col>-<int:row>.<format>', methods=["GET"])
 @cache(max_age=3600, public=True)
 def zoomify_slide_gam_inv(image_id, gam,image_table, tileGroup, tier, col, row, format):
     try:
@@ -277,6 +278,7 @@ def zoomify_slide_gam_inv(image_id, gam,image_table, tileGroup, tier, col, row, 
         gamma = float(gam)
         format = format.lower()
         image_id = int(image_id)
+        color_enhance = int(color_enhance)
         # debug_logger.info(f"0:{image_id}-{tier}-{col}-{row}")
     except:
         return json_response(CME.ERROR_PARAMS_INVALID)
@@ -298,7 +300,7 @@ def zoomify_slide_gam_inv(image_id, gam,image_table, tileGroup, tier, col, row, 
         zoom = Zoomifyer(image_path)
 
         # 获取tile_pixel
-        resp_pixel = zoom.get_tile(tier, col, row)
+        resp_pixel = zoom.get_tile(tier, col, row, color_enhance)
 
         if format == 'jpg':
             format = 'jpeg'
