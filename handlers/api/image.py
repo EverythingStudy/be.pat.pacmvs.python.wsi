@@ -200,7 +200,7 @@ def zoomify_slide(image_id, image_table, tileGroup, tier, col, row, format):
         return "Zoomifyer process error"
 
 
-@app.route('/showTileGam/<int:image_table>/<int:image_id>/<gam>/<tileGroup>/<color_enhance>/<int:tier>-<int:col>-<int:row>.<format>', methods=["GET"])
+@app.route('/showTileGam/<int:image_table>/<int:image_id>/<gam>/<color_enhance>/<tileGroup>/<int:tier>-<int:col>-<int:row>.<format>', methods=["GET"])
 @cache(max_age=3600, public=True)
 def zoomify_slide_gam(image_id, gam, image_table, tileGroup, tier, col, row, format):
     try:
@@ -264,7 +264,7 @@ def zoomify_slide_gam(image_id, gam, image_table, tileGroup, tier, col, row, for
         return "Zoomifyer process error"
 
 # tb_sub_image 2 , tb_image  1
-@app.route('/showTileGamInv/<int:image_table>/<int:image_id>/<gam>/<tileGroup>/<color_enhance>/<int:tier>-<int:col>-<int:row>.<format>', methods=["GET"])
+@app.route('/showTileGamInv/<int:image_table>/<int:image_id>/<gam>/<color_enhance>/<tileGroup>/<int:tier>-<int:col>-<int:row>.<format>', methods=["GET"])
 @cache(max_age=3600, public=True)
 def zoomify_slide_gam_inv(image_id, gam,image_table, tileGroup, tier, col, row, format):
     try:
