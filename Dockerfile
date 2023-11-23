@@ -44,6 +44,8 @@ COPY requirements/requirements.txt  /tmp/requirements.txt
 RUN pip install -r /tmp/requirements.txt -i https://mirrors.aliyun.com/pypi/simple
 RUN pip install Flask -i https://pypi.tuna.tsinghua.edu.cn/simple
 RUN pip install uwsgi -i https://mirrors.aliyun.com/pypi/simple
+RUN pip install numpy -i https://pypi.tuna.tsinghua.edu.cn/simple
+RUN pip install tifffile -i https://pypi.tuna.tsinghua.edu.cn/simple
 
 
 
