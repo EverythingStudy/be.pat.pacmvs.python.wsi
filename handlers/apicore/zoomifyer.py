@@ -5,6 +5,9 @@ from io import BytesIO
 import os, json
 from PIL import Image
 
+import numpy as np
+from PIL import ImageCms
+import tifffile
 
 if os.name == 'nt':
     _dll_path = os.getenv('OPENSLIDE_PATH')
@@ -75,13 +78,25 @@ class Zoomifyer(object):
         size = math.ceil(size/(1024*1024))  # 单位MB  
         return size   
 
-    def get_tile(self, tier, col, row):       
+    def get_tile(self, tier, col, row, color_enhance=0):       
         # 读取WSI图片               
         zoomify_slide = ZoomifyGenerator(self.slide)        
         # 获取指定的tile_pixel
         tile_pixel =  zoomify_slide.get_tile(tier,(col,row)) 
         self.tile = tile_pixel
         # 将tile_pixel转换为tile_byte        
+
+        if color_enhance == 1 and self.image_format.lower() in (".svs", ".stsvs", ".stroi"):
+            with tifffile.TiffFile(self.image_path) as tif:
+                tag = tif.pages[0].tags[34675]
+                f = BytesIO(tag.value)
+            prf = ImageCms.ImageCmsProfile(f)
+            img = tile_pixel.convert("RGB")
+            rgbp = ImageCms.createProfile("sRGB")
+            icc2rgb = ImageCms.buildTransformFromOpenProfiles(prf, rgbp, "RGB", "RGB")
+            result = ImageCms.applyTransform(img, icc2rgb)
+            result = np.asarray(result)
+            tile_pixel = Image.fromarray(result)
         return tile_pixel
     
     def get_thumb(self, width=None, height=None):        
@@ -167,9 +182,20 @@ class Zoomifyer(object):
                 "scanner_model": scanner_model,
                 "scanner_number": properties.get('aperio.ScanScope ID',None),            
             }
+
+        elif self.image_format == '.mrxs': 
+            slice_info = {
+                "scan_area_x":scan_area_x,
+                "scan_area_y":scan_area_y,
+                "image_width":self.slide.dimensions[0],
+                "image_height":self.slide.dimensions[1],
+                "resolution_x":resolution_x,
+                "resolution_y":resolution_y,
+                "source_lens": "40",
+            }
         # 转换为json对象
         slice_info = json.dumps(slice_info)        
-        return slice_info    
+        return slice_info   
      
     
     # def get_properties_csv(self,image_name):
