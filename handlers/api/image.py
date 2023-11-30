@@ -4,6 +4,7 @@ Image API
 import json
 import cv2
 from PIL import Image, ImageChops
+import traceback
 
 from common.error import CME
 from common.file_cache import FILE_MEMORY_CACHE
@@ -227,7 +228,9 @@ def zoomify_slide_gam(image_id, gam, image_table, color_enhance, tileGroup, tier
             image_table = 'tb_sub_image'
         image_path = get_file_path(image_id, image_table)
 
-    except:
+    except Exception as e:
+        err_msg = "\n{}".format(traceback.format_exc())
+        debug_logger.error(f"{err_msg}")
         return "no file"
 
     # 利用Zoomifyer读取WSI图片
