@@ -98,7 +98,7 @@ class Image(db.Model):
     create_by = db.Column(db.Integer, index=True)  # 创建人ID
     create_time = db.Column(db.DateTime, index=True, default=datetime.datetime.now)  # 创建时间
     update_by = db.Column(db.Integer, index=True)  # 更新人ID
-    update_time = db.Column(db.DateTime, index=True, default=datetime.datetime.now)  # 最后修改时间
+    update_time = db.Column(db.DateTime, index=True, default=datetime.datetime.now)  # 最后修改时间 
 
 
 class SubImage(db.Model):
