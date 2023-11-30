@@ -33,7 +33,7 @@ class ImageProxy(BaseProxy, Image):
             "resolutionX": self.resolution_x,  # x轴分辨率
             "resolutionY": self.resolution_y,  # y轴分辨率
             "sourceLens": self.source_lens,  # 原放大倍数
-            "processFlag": self.process_flag,  # 图片更新状态(0文件上传未合并,1合并且生成缩略图（可显示）,2文件已经传输（不可见）)
+            "status": self.status,  # 图片更新状态(0上传中、1上传失败、2解析中、3解析失败、4可用)
             "createBy": self.create_by,  # 创建人ID
             "createTime":  dt_to_str(self.create_time),  # 创建时间
             "updateBy": self.update_by,  # 更新人ID
@@ -47,7 +47,7 @@ class ImageProxy(BaseProxy, Image):
     """
     @classmethod
     def get_list(cls, options, start_index, end_index):
-        query = db.session.query(cls).filter(cls.process_flag == 1) #1上传成功并合并的图像
+        query = db.session.query(cls).filter(cls.status == 4)
 
         if options.get("image_id"):
             query = query.filter(cls.image_id == options.get("image_id"))
@@ -64,7 +64,7 @@ class ImageProxy(BaseProxy, Image):
     """
     @classmethod
     def get_list_rows(cls):
-        query = db.session.query(cls).filter(cls.process_flag == 1)  # 1上传成功并合并的图像
+        query = db.session.query(cls).filter(cls.status == 4)
         query = query.filter(cls.image_path.isnot(None)) #文件路径不为空
         query = query.with_entities(Image.image_id,Image.image_path)
         images = query.order_by(cls.image_id.desc()).slice(0, 1000).all()
@@ -135,7 +135,7 @@ class SubImageProxy(BaseProxy, SubImage):
             "resolutionX": self.resolution_x,  # x轴分辨率
             "resolutionY": self.resolution_y,  # y轴分辨率
             "sourceLens": self.source_lens,  # 原放大倍数
-            "processFlag": self.process_flag,  # 图片更新状态(0文件上传未合并,1合并且生成缩略图（可显示）,2文件已经传输（不可见）)
+            "status": self.status,  # 图片更新状态(0上传中、1上传失败、2解析中、3解析失败、4可用)
             "createBy": self.create_by,  # 创建人ID
             "createTime":  dt_to_str(self.create_time),  # 创建时间
             "updateBy": self.update_by,  # 更新人ID
@@ -158,7 +158,7 @@ class SubImageProxy(BaseProxy, SubImage):
     """
     @classmethod
     def get_list(cls, options, start_index, end_index):
-        query = db.session.query(cls).filter(cls.process_flag == 1) #1上传成功并合并的图像
+        query = db.session.query(cls).filter(cls.status == 4)
 
         if options.get("image_id"):
             query = query.filter(cls.image_id == options.get("image_id"))
@@ -175,7 +175,7 @@ class SubImageProxy(BaseProxy, SubImage):
     """
     @classmethod
     def get_list_rows(cls):
-        query = db.session.query(cls).filter(cls.process_flag == 1)  # 1上传成功并合并的图像
+        query = db.session.query(cls).filter(cls.status == 4)
         query = query.filter(cls.image_path.isnot(None)) #文件路径不为空
         query = query.with_entities(Image.image_id,Image.image_path)
         images = query.order_by(cls.image_id.desc()).slice(0, 1000).all()
