@@ -47,7 +47,7 @@ def getip():
 #     dump(images)
 
 """
-获取图像列表
+获取图像列表 
 http://127.0.0.1:5000/api/v1/image/getList
 """
 
