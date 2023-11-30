@@ -5,7 +5,6 @@ import json
 import cv2
 from PIL import Image, ImageChops
 import traceback
-
 from common.error import CME
 from common.file_cache import FILE_MEMORY_CACHE
 from common.log import debug_logger
@@ -48,7 +47,7 @@ def getip():
 #     dump(images)
 
 """
-获取图像列表
+获取图像列表 
 http://127.0.0.1:5000/api/v1/image/getList
 """
 
