@@ -29,6 +29,19 @@ else:
 from openslide import ImageSlide, open_slide
 
 
+def has_ICCProfile(image_path):
+    try:
+        with tifffile.TiffFile(image_path) as tif:
+            tag = tif.pages[0].tags[34675]
+            if tag:
+                return True
+            else:
+                return False
+    except Exception as e:
+        print(f'获取图像【{image_path}】的ICCProfile失败!')
+        return False
+
+
 class Zoomifyer(object): 
 
     """" 利用zoomify处理图像，返回一个tile的二进制文件 """

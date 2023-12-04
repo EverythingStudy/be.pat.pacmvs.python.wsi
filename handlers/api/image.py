@@ -11,7 +11,7 @@ from common.log import debug_logger
 from common.util import get_argument, json_response
 from initapp import app, redis_cache
 from handlers.apicore import image
-from handlers.apicore.zoomifyer import Zoomifyer, ZoomifyGenerator, tile_piexl_to_byte
+from handlers.apicore.zoomifyer import Zoomifyer, ZoomifyGenerator, tile_piexl_to_byte, has_ICCProfile
 
 from logic.image import ImageProxy, SubImageProxy
 from flask import make_response
@@ -410,3 +410,40 @@ def get_file_path(image_id, image_table):
                 redis_cache.set("image:" + image_key, image_path)
                 return image_path
     return "noFile"
+
+import flask
+@app.route('/get_has_iccprofile/<int:image_table>/<int:image_id>/', methods=["GET"])
+def get_has_iccprofile(image_id, image_table):
+
+    try:
+        image_id = int(image_id)
+        # color_enhance = int(color_enhance)
+    except:
+        return json_response(CME.ERROR_PARAMS_INVALID)
+
+    # 查询图像存储路径
+    try:
+        if image_table == 1:
+            image_table = 'tb_image'
+        elif image_table == 2:
+            image_table = 'tb_sub_image'
+        image_path = get_file_path(image_id, image_table)
+
+    except:
+        return flask.jsonify(code=500, msg='No File')
+    
+    if image_path == 'noFile':
+        return flask.jsonify(code=500, msg='No File')
+
+    # 利用Zoomifyer读取WSI图片
+    try:
+        debug_logger.info(f"0:{image_path}")
+
+        # 判断图片是否具有ICCProfile
+        flag = has_ICCProfile(image_path)
+        if flag:
+            return flask.jsonify(code=200, msg=True)
+        else:
+            return flask.jsonify(code=500, msg=False)
+    except:
+        return flask.jsonify(code=500, msg=False)
