@@ -430,10 +430,10 @@ def get_has_iccprofile(image_id, image_table):
         image_path = get_file_path(image_id, image_table)
 
     except:
-        return flask.jsonify(code=500, msg='No File')
+        return flask.jsonify(code=500, message='No File')
     
     if image_path == 'noFile':
-        return flask.jsonify(code=500, msg='No File')
+        return flask.jsonify(code=500, message='No File')
 
     # 利用Zoomifyer读取WSI图片
     try:
@@ -442,8 +442,8 @@ def get_has_iccprofile(image_id, image_table):
         # 判断图片是否具有ICCProfile
         flag = has_ICCProfile(image_path)
         if flag:
-            return flask.jsonify(code=200, msg=True)
+            return flask.jsonify(code=200, message='success', data=True)
         else:
-            return flask.jsonify(code=500, msg=False)
+            return flask.jsonify(code=500, message='', data=False)
     except:
-        return flask.jsonify(code=500, msg=False)
+        return flask.jsonify(code=500, message='', data=False)
