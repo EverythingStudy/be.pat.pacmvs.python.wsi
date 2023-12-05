@@ -444,6 +444,6 @@ def get_has_iccprofile(image_id, image_table):
         if flag:
             return flask.jsonify(code=200, message='success', data=True)
         else:
-            return flask.jsonify(code=500, message='', data=False)
+            return flask.jsonify(code=200, message='', data=False)
     except:
-        return flask.jsonify(code=500, message='', data=False)
+        return flask.jsonify(code=200, message='', data=False)
