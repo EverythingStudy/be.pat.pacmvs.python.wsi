@@ -22,25 +22,25 @@ class Config(ConfigBase):
     }
 
     SQLALCHEMY_TRACK_MODIFICATIONS = True
-    SQLALCHEMY_DATABASE_URI = 'mysql://root:123456@127.0.0.1:3306/patsaas_eye?charset=utf8mb4'
+    SQLALCHEMY_DATABASE_URI = ''
     SQLALCHEMY_BINDS = {
-        'patsaas_eye': 'mysql://root:123456@127.0.0.1:3306/patsaas_eye?charset=utf8mb4'
+        '': ''
     }
 
     SQLALCHEMY_ECHO = False
 
     MYSQL = {
-        'HOST': '127.0.0.1:3306',
-        'USER': 'root',
-        'PASSWORD': '123456'
+        'HOST': '',
+        'USER': '',
+        'PASSWORD': ''
     }
 
     REDIS = {
-        'host': '127.0.0.1',
-        'port': 6379,
-        'db': 0,
-        'password': 'shengtong',
+        'host': '',
+        'port': None,
+        'db': None,
+        'password': '',
     }
 
-    CELERY_BROKER_URL = "redis://127.0.0.1:6379/0"
-    CELERY_RESULT_BACKEND = "redis://127.0.0.1:6379/0"
+    CELERY_BROKER_URL = ''
+    CELERY_RESULT_BACKEND = ''
