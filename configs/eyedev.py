@@ -22,9 +22,9 @@ class Config(ConfigBase):
     }
 
     SQLALCHEMY_TRACK_MODIFICATIONS = True
-    SQLALCHEMY_DATABASE_URI = 'mysql://root:shengtongdev@172.31.2.101:3306/patsaas_eye?charset=utf8mb4'
+    SQLALCHEMY_DATABASE_URI = 'mysql://root:shengtongdev@172.31.2.101:3306/patsaas?charset=utf8mb4'
     SQLALCHEMY_BINDS = {
-        'patsaas_eye': 'mysql://root:shengtongdev@172.31.2.101:3306/patsaas_eye?charset=utf8mb4'
+        'patsaas': 'mysql://root:shengtongdev@172.31.2.101:3306/patsaas?charset=utf8mb4'
     }
 
     SQLALCHEMY_ECHO = False

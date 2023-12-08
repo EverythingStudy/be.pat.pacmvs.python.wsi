@@ -61,7 +61,7 @@ class Image(db.Model):
         resolutionX = resolution_x  # x轴分辨率
         resolutionY = resolution_y  # y轴分辨率
         sourceLens = source_lens # 原放大倍数
-        processFlag = process_flag # 图片更新状态(0文件上传未合并,1合并且生成缩略图（可显示）,2文件已经传输（不可见）)
+        status = status # 图片更新状态(0上传中、1上传失败、2解析中、3解析失败、4可用)
         createBy = create_by # 创建人ID
         createTime =  create_time # 创建时间
         updateBy = update_by  # 更新人ID
@@ -94,11 +94,11 @@ class Image(db.Model):
     resolution_x = db.Column(db.String(255))  # x轴分辨率
     resolution_y = db.Column(db.String(255))  # y轴分辨率
     source_lens = db.Column(db.Integer)  # 原放大倍数
-    process_flag = db.Column(db.Integer)  # 图片更新状态(0文件上传未合并,1合并且生成缩略图（可显示）,2文件已经传输（不可见）)
+    status = db.Column(db.Integer)  # 图片状态(0上传中、1上传失败、2解析中、3解析失败、4可用)
     create_by = db.Column(db.Integer, index=True)  # 创建人ID
     create_time = db.Column(db.DateTime, index=True, default=datetime.datetime.now)  # 创建时间
     update_by = db.Column(db.Integer, index=True)  # 更新人ID
-    update_time = db.Column(db.DateTime, index=True, default=datetime.datetime.now)  # 最后修改时间
+    update_time = db.Column(db.DateTime, index=True, default=datetime.datetime.now)  # 最后修改时间 
 
 
 class SubImage(db.Model):
@@ -156,7 +156,7 @@ class SubImage(db.Model):
         resolutionX = resolution_x  # x轴分辨率
         resolutionY = resolution_y  # y轴分辨率
         sourceLens = source_lens # 原放大倍数
-        processFlag = process_flag # 图片更新状态(0文件上传未合并,1合并且生成缩略图（可显示）,2文件已经传输（不可见）)
+        status = status # 图片更新状态(0上传中、1上传失败、2解析中、3解析失败、4可用)
         createBy = create_by # 创建人ID
         createTime =  create_time # 创建时间
         updateBy = update_by  # 更新人ID
@@ -189,7 +189,7 @@ class SubImage(db.Model):
     resolution_x = db.Column(db.String(255))  # x轴分辨率
     resolution_y = db.Column(db.String(255))  # y轴分辨率
     source_lens = db.Column(db.Integer)  # 原放大倍数
-    process_flag = db.Column(db.Integer)  # 图片更新状态(0文件上传未合并,1合并且生成缩略图（可显示）,2文件已经传输（不可见）)
+    status = db.Column(db.Integer)  # 图片更新状态(0上传中、1上传失败、2解析中、3解析失败、4可用)
     create_by = db.Column(db.Integer, index=True)  # 创建人ID
     create_time = db.Column(db.DateTime, index=True, default=datetime.datetime.now)  # 创建时间
     update_by = db.Column(db.Integer, index=True)  # 更新人ID
