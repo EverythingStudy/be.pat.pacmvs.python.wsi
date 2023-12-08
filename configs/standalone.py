@@ -13,7 +13,7 @@ class Config(ConfigBase):
     # Nacos基本配置
     NACOS = {
         'SERVICE_NAME': 'python-staitech-openslide',
-        'SERVER_ADDRESSES': "127.0.0.1:8848",
+        'SERVER_ADDRESSES': "172.31.2.99:8848",
         'NAMESPACE': "7d2b785e-156a-486c-afc1-d4939f13949e",
         'USERNAME': '',
         'PASSWORD': '',
