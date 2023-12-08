@@ -14,10 +14,10 @@ class Config(ConfigBase):
     NACOS = {
         'SERVICE_NAME': 'python-staitech-openslide',
         'SERVER_ADDRESSES': "127.0.0.1:8848",
-        'NAMESPACE': "standalone",
+        'NAMESPACE': "7d2b785e-156a-486c-afc1-d4939f13949e",
         'USERNAME': '',
         'PASSWORD': '',
-        'DATA_ID': 'standalone-python-staitech-openslide.yml',
+        'DATA_ID': 'eyetest-python-staitech-openslide.yml',
         'GROUP': "DEFAULT_GROUP",
     }
 
