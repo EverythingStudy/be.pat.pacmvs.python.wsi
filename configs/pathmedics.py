@@ -14,7 +14,7 @@ class Config(ConfigBase):
     NACOS = {
         'SERVICE_NAME': 'python-staitech-openslide',
         'SERVER_ADDRESSES': "192.168.52.183:8848",
-        'NAMESPACE': "pathmedics",
+        'NAMESPACE': "c042fd91-259c-4a45-b2df-743512aff477",
         'USERNAME': '',
         'PASSWORD': '',
         'DATA_ID': 'pathmedics-python-staitech-openslide.yml',
