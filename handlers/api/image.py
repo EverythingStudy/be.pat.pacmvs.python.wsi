@@ -20,7 +20,6 @@ from flask import make_response
 import numpy as np
 
 from flask_cachecontrol import cache
-from flask_caching import Cache
 
 import socket
 import os
