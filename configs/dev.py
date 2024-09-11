@@ -13,18 +13,18 @@ class Config(ConfigBase):
     # Nacos基本配置
     NACOS = {
         'SERVICE_NAME': 'python-staitech-openslide',
-        'SERVER_ADDRESSES': "127.0.0.1:8848",
-        'NAMESPACE': "781e02d9-1721-4c78-9922-2bc05530c954",
+        'SERVER_ADDRESSES': "192.168.52.224:8848",
+        'NAMESPACE': "a62adac6-cf17-4802-bd5d-8232ad97cb4a",
         'USERNAME': '',
         'PASSWORD': '',
-        'DATA_ID': 'dev-python-staitech-openslide.yml',
+        'DATA_ID': 'pvcmvsdev-python-staitech-openslide.yml',
         'GROUP': "DEFAULT_GROUP",
     }
 
     SQLALCHEMY_TRACK_MODIFICATIONS = True
-    SQLALCHEMY_DATABASE_URI = 'mysql://root:St!123456@192.168.52.108:3306/staitech-cloud?charset=utf8mb4'
+    SQLALCHEMY_DATABASE_URI = 'mysql://shengtong:shengtong@192.168.52.224:3306/staitech-cloud?charset=utf8mb4'
     SQLALCHEMY_BINDS = {
-        'staitech-cloud': 'mysql://root:St!123456@192.168.52.108:3306/staitech-cloud?charset=utf8mb4'
+        'staitech-cloud': 'mysql://shengtong:shengtong@192.168.52.224:3306/staitech-cloud?charset=utf8mb4'
     }
 
     SQLALCHEMY_ECHO = False
