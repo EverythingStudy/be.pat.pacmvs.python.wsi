@@ -230,27 +230,24 @@ def zoomify_slide_gam(image_id, gam, image_table, color_enhance, tileGroup, tier
         err_msg = "\n{}".format(traceback.format_exc())
         debug_logger.error(f"{err_msg}")
         return "no file"
-
-    # zoom = Zoomifyer(image_path)
     
     # 利用Zoomifyer读取WSI图片
     try:
-        debug_logger.info(f"0:{image_path}")
-        # 从缓存中获取 Zoomifyer 对象
-        # zoom = zoomifyer_cache.get(image_path)
-        # if zoom is None:
-        #     # 如果不在缓存中，则创建一个新的 Zoomifyer 对象并缓存
-        #     zoom = Zoomifyer(image_path)
-        #     zoomifyer_cache[image_path] = zoom
-        start_time = time.time()
-        zoom = slide_cache.get(image_path)
-        debug_logger.info(f"{type(zoom)}")
-        if zoom is None:
-            slide_cache.put(image_path)
+        temp_image_name = os.path.split(image_path)[1]
+        image_format = os.path.splitext(temp_image_name)[1]  # 获取图像文件后缀  
+        if image_format == "svs":
+            debug_logger.info(f"0:{image_path}")
+            start_time = time.time()
             zoom = slide_cache.get(image_path)
-            # print(f"Attributes of slide_cache: {slide_cache.__dict__}")
-            debug_logger.info(f"-缓存数量-:{slide_cache.size()}------")
-        debug_logger.info(f"--------{time.time()-start_time}-------------")
+            debug_logger.info(f"{type(zoom)}")
+            if zoom is None:
+                slide_cache.put(image_path)
+                zoom = slide_cache.get(image_path)
+                debug_logger.info(f"-缓存数量-:{slide_cache.size()}------")
+            debug_logger.info(f"--------{time.time()-start_time}-------------")
+        else:
+            zoom = Zoomifyer(image_path)
+            
         # 获取tile_pixel
         resp_pixel = zoom.get_tile(tier, col, row, color_enhance)
         if format == 'jpg':
