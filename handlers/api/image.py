@@ -244,13 +244,13 @@ def zoomify_slide_gam(image_id, gam, image_table, color_enhance, tileGroup, tier
         #     zoomifyer_cache[image_path] = zoom
         start_time = time.time()
         zoom = slide_cache.get(image_path)
+        debug_logger.info(f"{type(zoom)}")
         if zoom is None:
             slide_cache.put(image_path)
             zoom = slide_cache.get(image_path)
             # print(f"Attributes of slide_cache: {slide_cache.__dict__}")
-            
-        debug_logger.info(f"-缓存数量-:{slide_cache.size()}-----------:{time.time()-start_time}")
-            
+            debug_logger.info(f"-缓存数量-:{slide_cache.size()}------")
+        debug_logger.info(f"--------{time.time()-start_time}-------------")
         # 获取tile_pixel
         resp_pixel = zoom.get_tile(tier, col, row, color_enhance)
         if format == 'jpg':
