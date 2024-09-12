@@ -235,7 +235,6 @@ def zoomify_slide_gam(image_id, gam, image_table, color_enhance, tileGroup, tier
     try:
         temp_image_name = os.path.split(image_path)[1]
         image_format = os.path.splitext(temp_image_name)[1]  # 获取图像文件后缀  
-        debug_logger.info(f"---image_format-----{image_format}-------image_format------")
         if image_format == ".svs":
             debug_logger.info(f"0:{image_path}")
             start_time = time.time()
@@ -245,7 +244,6 @@ def zoomify_slide_gam(image_id, gam, image_table, color_enhance, tileGroup, tier
                 slide_cache.put(image_path)
                 zoom = slide_cache.get(image_path)
                 debug_logger.info(f"-缓存数量-:{slide_cache.size()}------")
-            debug_logger.info(f"--------{time.time()-start_time}-------------")
         else:
             zoom = Zoomifyer(image_path)
             
