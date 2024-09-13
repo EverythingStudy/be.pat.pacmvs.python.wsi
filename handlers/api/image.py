@@ -4,7 +4,7 @@ Image API
 import json
 import cv2
 from PIL import Image, ImageChops
-import traceback
+import traceback,time
 from common.error import CME
 from common.file_cache import FILE_MEMORY_CACHE
 from common.log import debug_logger
@@ -12,6 +12,7 @@ from common.util import get_argument, json_response
 from initapp import app, redis_cache
 from handlers.apicore import image
 from handlers.apicore.zoomifyer import Zoomifyer, ZoomifyGenerator, tile_piexl_to_byte, has_ICCProfile
+from handlers.apicore.slide_obj_cache import SlideCache
 
 from logic.image import ImageProxy, SubImageProxy
 from flask import make_response
@@ -199,15 +200,14 @@ def zoomify_slide(image_id, image_table, tileGroup, tier, col, row, format):
     except:
         return "Zoomifyer process error"
 
+# 全局缓存字典
+zoomifyer_cache = {}
+slide_cache = SlideCache()
 
 @app.route('/showTileGam/<int:image_table>/<int:image_id>/<gam>/<color_enhance>/<tileGroup>/<int:tier>-<int:col>-<int:row>.<format>', methods=["GET"])
 @cache(max_age=3600, public=True)
 def zoomify_slide_gam(image_id, gam, image_table, color_enhance, tileGroup, tier, col, row, format):
     try:
-        # tier = int(get_argument("tier").strip())
-        # col = int(get_argument("col").strip())
-        # row =  int (get_argument("row").strip())
-        # format = get_argument("format")
         tier = int(tier)
         col = int(col)
         row = int(row)
@@ -215,7 +215,6 @@ def zoomify_slide_gam(image_id, gam, image_table, color_enhance, tileGroup, tier
         format = format.lower()
         image_id = int(image_id)
         color_enhance = int(color_enhance)
-        # debug_logger.info(f"0:{image_id}-{tier}-{col}-{row}")
     except:
         return json_response(CME.ERROR_PARAMS_INVALID)
 
@@ -231,15 +230,25 @@ def zoomify_slide_gam(image_id, gam, image_table, color_enhance, tileGroup, tier
         err_msg = "\n{}".format(traceback.format_exc())
         debug_logger.error(f"{err_msg}")
         return "no file"
-
+    
     # 利用Zoomifyer读取WSI图片
     try:
-        debug_logger.info(f"0:{image_path}")
-        zoom = Zoomifyer(image_path)
-
+        temp_image_name = os.path.split(image_path)[1]
+        image_format = os.path.splitext(temp_image_name)[1]  # 获取图像文件后缀  
+        if image_format == ".svs":
+            debug_logger.info(f"0:{image_path}")
+            start_time = time.time()
+            zoom = slide_cache.get(image_path)
+            debug_logger.info(f"{type(zoom)}")
+            if zoom is None:
+                slide_cache.put(image_path)
+                zoom = slide_cache.get(image_path)
+                debug_logger.info(f"-缓存数量-:{slide_cache.size()}------")
+        else:
+            zoom = Zoomifyer(image_path)
+            
         # 获取tile_pixel
         resp_pixel = zoom.get_tile(tier, col, row, color_enhance)
-
         if format == 'jpg':
             format = 'jpeg'
 
