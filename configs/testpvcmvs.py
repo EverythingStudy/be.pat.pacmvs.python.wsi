@@ -6,7 +6,7 @@ from .base import ConfigBase
 
 
 class Config(ConfigBase):
-    ENV = 'dev'
+    ENV = 'testpvcmvs'
     DEBUG = False
     SERVER_PORT = 5000
 
