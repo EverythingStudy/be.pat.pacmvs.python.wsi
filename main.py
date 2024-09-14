@@ -22,7 +22,7 @@ Nacos心跳
 # def timer_service_beat():
 #     # 5秒以后，异步执行service_beat()方法
 #     threading.Timer(5, service_beat).start()
-#
+# 
 #
 # service_register()
 #
