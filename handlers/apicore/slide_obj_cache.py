@@ -12,7 +12,7 @@ from common.log import debug_logger
 
 class SlideCache(object):
     def __init__(self):
-        capacity = 10
+        capacity = 20
         self.capacity = capacity 
         self.paths = deque(maxlen=capacity)  # 保存路径的deque
         self.path_to_slide = {}  # 存储路径到对象的映射，以便快速查找
