@@ -268,10 +268,9 @@ def zoomify_slide_gam(image_id, gam, image_table, color_enhance, tileGroup, tier
         del resp_pixel
         del zoom
         del resp_byte
-        debug_logger.info(f"---------------:{type(resp)}")
         return resp
     except Exception as e:
-        debug_logger.info(f"------Zoomifyer process error-----Zoomifyer process error----:{e}<>----Zoomifyer process error")
+        debug_logger.info(f"------:{e}<>----Zoomifyer process error")
         return "Zoomifyer process error"
 
 # tb_sub_image 2 , tb_image  1
