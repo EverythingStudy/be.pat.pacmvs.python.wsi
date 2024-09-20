@@ -201,7 +201,6 @@ def zoomify_slide(image_id, image_table, tileGroup, tier, col, row, format):
         return "Zoomifyer process error"
 
 # 全局缓存字典
-zoomifyer_cache = {}
 slide_cache = SlideCache()
 
 @app.route('/showTileGam/<int:image_table>/<int:image_id>/<gam>/<color_enhance>/<tileGroup>/<int:tier>-<int:col>-<int:row>.<format>', methods=["GET"])
@@ -236,7 +235,6 @@ def zoomify_slide_gam(image_id, gam, image_table, color_enhance, tileGroup, tier
         temp_image_name = os.path.split(image_path)[1]
         image_format = os.path.splitext(temp_image_name)[1]  # 获取图像文件后缀  
         if image_format == ".svs":
-            debug_logger.info(f"0:{image_path}")
             start_time = time.time()
             zoom = slide_cache.get(image_path)
             debug_logger.info(f"{type(zoom)}")
@@ -270,8 +268,10 @@ def zoomify_slide_gam(image_id, gam, image_table, color_enhance, tileGroup, tier
         del resp_pixel
         del zoom
         del resp_byte
+        debug_logger.info(f"---------------:{type(resp)}")
         return resp
-    except:
+    except Exception as e:
+        debug_logger.info(f"------Zoomifyer process error-----Zoomifyer process error----:{e}<>----Zoomifyer process error")
         return "Zoomifyer process error"
 
 # tb_sub_image 2 , tb_image  1
