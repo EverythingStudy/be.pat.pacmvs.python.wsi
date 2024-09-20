@@ -38,7 +38,7 @@ class SlideCache(object):
                 self.paths.append(image_path)
             else:
                 oldest_path = self.paths.popleft()
-                if self.path_to_slide[oldest_path]:
+                if self.path_to_slide.get(oldest_path, None):
                     del self.path_to_slide[oldest_path]
                 self.paths.append(image_path)
 
