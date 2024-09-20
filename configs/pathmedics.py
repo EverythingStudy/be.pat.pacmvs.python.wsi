@@ -13,8 +13,8 @@ class Config(ConfigBase):
     # Nacos基本配置
     NACOS = {
         'SERVICE_NAME': 'python-staitech-openslide',
-        'SERVER_ADDRESSES': "192.168.52.183:8848",
-        'NAMESPACE': "c042fd91-259c-4a45-b2df-743512aff477",
+        'SERVER_ADDRESSES': "10.10.4.13:8848",
+        'NAMESPACE': "40438ad6-00f6-4524-8043-4e79819cccf0",
         'USERNAME': '',
         'PASSWORD': '',
         'DATA_ID': 'pathmedics-python-staitech-openslide.yml',
@@ -22,15 +22,15 @@ class Config(ConfigBase):
     }
 
     SQLALCHEMY_TRACK_MODIFICATIONS = True
-    SQLALCHEMY_DATABASE_URI = 'mysql://root:123456@172.31.2.65:3306/patsaas_eye?charset=utf8mb4'
+    SQLALCHEMY_DATABASE_URI = 'mysql://shengtong:shengtong@10.10.4.13:3306/pathmedics?charset=utf8mb4'
     SQLALCHEMY_BINDS = {
-        'patsaas_eye': 'mysql://root:123456@172.31.2.65:3306/patsaas_eye?charset=utf8mb4'
+        'pathmedics': 'mysql://shengtong:shengtong@10.10.4.13:3306/pathmedics?charset=utf8mb4'
     }
 
     SQLALCHEMY_ECHO = False
 
     MYSQL = {
-        'HOST': '172.31.2.65:3306',
+        'HOST': '10.10.4.13:3306',
         'USER': 'root',
         'PASSWORD': '123456'
     }
