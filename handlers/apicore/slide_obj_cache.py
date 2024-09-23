@@ -12,7 +12,7 @@ from common.log import debug_logger
 
 class SlideCache(object):
     def __init__(self):
-        capacity = 20
+        capacity = 5
         self.capacity = capacity 
         self.paths = deque(maxlen=capacity)  # 保存路径的deque
         self.path_to_slide = {}  # 存储路径到对象的映射，以便快速查找
@@ -25,7 +25,6 @@ class SlideCache(object):
             self.paths.remove(image_path)
             self.paths.append(image_path)
             self.path_to_slide[image_path] = slide
-            print(f"Retrieved slide from cache for path: {image_path}")
             return slide
         return None
 
@@ -38,7 +37,7 @@ class SlideCache(object):
                 self.paths.append(image_path)
             else:
                 oldest_path = self.paths.popleft()
-                if self.path_to_slide.get(oldest_path, None):
+                if self.path_to_slide.get(oldest_path):
                     del self.path_to_slide[oldest_path]
                 self.paths.append(image_path)
 
