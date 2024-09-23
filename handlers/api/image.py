@@ -242,7 +242,7 @@ def zoomify_slide_gam(image_id, gam, image_table, color_enhance, tileGroup, tier
                 debug_logger.info(f"-缓存数量-:{slide_cache.size()}------")
         else:
             zoom = Zoomifyer(image_path)
-        debug_logger.info(f"Attributes of slide_cache: {slide_cache.__dict__}")    
+        # debug_logger.info(f"Attributes of slide_cache: {slide_cache.__dict__}")    
         # 获取tile_pixel
         resp_pixel = zoom.get_tile(tier, col, row, color_enhance)
         if format == 'jpg':
