@@ -235,16 +235,14 @@ def zoomify_slide_gam(image_id, gam, image_table, color_enhance, tileGroup, tier
         temp_image_name = os.path.split(image_path)[1]
         image_format = os.path.splitext(temp_image_name)[1]  # 获取图像文件后缀  
         if image_format == ".svs":
-            start_time = time.time()
             zoom = slide_cache.get(image_path)
-            debug_logger.info(f"{type(zoom)}")
             if zoom is None:
                 slide_cache.put(image_path)
                 zoom = slide_cache.get(image_path)
                 debug_logger.info(f"-缓存数量-:{slide_cache.size()}------")
         else:
             zoom = Zoomifyer(image_path)
-            
+        # debug_logger.info(f"Attributes of slide_cache: {slide_cache.__dict__}")    
         # 获取tile_pixel
         resp_pixel = zoom.get_tile(tier, col, row, color_enhance)
         if format == 'jpg':

@@ -12,7 +12,7 @@ from common.log import debug_logger
 
 class SlideCache(object):
     def __init__(self):
-        capacity = 20
+        capacity = 30
         self.capacity = capacity 
         self.paths = deque(maxlen=capacity)  # 保存路径的deque
         self.path_to_slide = {}  # 存储路径到对象的映射，以便快速查找
@@ -25,7 +25,6 @@ class SlideCache(object):
             self.paths.remove(image_path)
             self.paths.append(image_path)
             self.path_to_slide[image_path] = slide
-            print(f"Retrieved slide from cache for path: {image_path}")
             return slide
         return None
 
@@ -34,13 +33,26 @@ class SlideCache(object):
         if image_path not in self.path_to_slide:
             slide = Zoomifyer(image_path)
             self.path_to_slide[image_path] = slide
-            if len(self.paths) < self.capacity:
-                self.paths.append(image_path)
-            else:
+            
+            # 移除重复路径
+            while image_path in self.paths:
+                self.paths.remove(image_path)
+            # 如果缓存已满，移除最早的路径
+            if len(self.paths) >= self.capacity:
                 oldest_path = self.paths.popleft()
-                if self.path_to_slide.get(oldest_path, None):
+                if oldest_path in self.path_to_slide:
                     del self.path_to_slide[oldest_path]
-                self.paths.append(image_path)
+            # 添加新的路径
+            self.paths.append(image_path)
+            
+            
+            # if len(self.paths) < self.capacity:
+            #     self.paths.append(image_path)
+            # else:
+            #     oldest_path = self.paths.popleft()
+            #     if self.path_to_slide.get(oldest_path):
+            #         del self.path_to_slide[oldest_path]
+            #     self.paths.append(image_path)
 
     def size(self):
         """返回当前缓存中的对象数量"""
