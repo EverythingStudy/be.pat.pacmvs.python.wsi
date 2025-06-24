@@ -48,7 +48,8 @@ class Zoomifyer(object):
     def __init__(self,image_path):
         self.image_path = image_path
         temp_image_name = os.path.split(image_path)[1]
-        self.image_format = os.path.splitext(temp_image_name)[1]  # 获取图像文件后缀       
+        self.image_format = os.path.splitext(temp_image_name)[1]  # 获取图像文件后缀  
+        self.icc_profile = None  # 初始化 icc_profile 属性          
         try:     
             self.slide = openslide.OpenSlide(image_path)
         except:
@@ -91,6 +92,25 @@ class Zoomifyer(object):
         size = math.ceil(size/(1024*1024))  # 单位MB  
         return size   
 
+    def load_icc_profile(self):
+        """加载并缓存 ICC 配置文件"""
+        if self.icc_profile is None:
+            with tifffile.TiffFile(self.image_path) as tif:
+                tag = tif.pages[0].tags[34675]
+                f = BytesIO(tag.value)
+                self.icc_profile = ImageCms.ImageCmsProfile(f)
+
+    def enhance_color(self, tile_pixel):
+        """对图像进行颜色增强"""
+        if self.icc_profile is None:
+            self.load_icc_profile()
+        # 颜色空间转换
+        rgbp = ImageCms.createProfile("sRGB")
+        icc2rgb = ImageCms.buildTransformFromOpenProfiles(self.icc_profile, rgbp, "RGB", "RGB")
+        result = ImageCms.applyTransform(tile_pixel, icc2rgb)
+        result = np.asarray(result)
+        return Image.fromarray(result)
+
     def get_tile(self, tier, col, row, color_enhance=0):       
         # 读取WSI图片               
         zoomify_slide = ZoomifyGenerator(self.slide)        
@@ -99,17 +119,21 @@ class Zoomifyer(object):
         self.tile = tile_pixel
         # 将tile_pixel转换为tile_byte        
 
+        # if color_enhance == 1 and self.image_format.lower() in (".svs", ".stsvs", ".stroi"):
+        #     with tifffile.TiffFile(self.image_path) as tif:
+        #         tag = tif.pages[0].tags[34675]
+        #         f = BytesIO(tag.value)
+        #     prf = ImageCms.ImageCmsProfile(f)
+        #     img = tile_pixel.convert("RGB")
+        #     rgbp = ImageCms.createProfile("sRGB")
+        #     icc2rgb = ImageCms.buildTransformFromOpenProfiles(prf, rgbp, "RGB", "RGB")
+        #     result = ImageCms.applyTransform(img, icc2rgb)
+        #     result = np.asarray(result)
+        #     tile_pixel = Image.fromarray(result)
+        
         if color_enhance == 1 and self.image_format.lower() in (".svs", ".stsvs", ".stroi"):
-            with tifffile.TiffFile(self.image_path) as tif:
-                tag = tif.pages[0].tags[34675]
-                f = BytesIO(tag.value)
-            prf = ImageCms.ImageCmsProfile(f)
-            img = tile_pixel.convert("RGB")
-            rgbp = ImageCms.createProfile("sRGB")
-            icc2rgb = ImageCms.buildTransformFromOpenProfiles(prf, rgbp, "RGB", "RGB")
-            result = ImageCms.applyTransform(img, icc2rgb)
-            result = np.asarray(result)
-            tile_pixel = Image.fromarray(result)
+            tile_pixel = self.enhance_color(tile_pixel)
+        
         return tile_pixel
     
     def get_thumb(self, width=None, height=None):        

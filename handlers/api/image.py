@@ -15,7 +15,7 @@ from handlers.apicore.zoomifyer import Zoomifyer, ZoomifyGenerator, tile_piexl_t
 from handlers.apicore.slide_obj_cache import SlideCache
 
 from logic.image import ImageProxy, SubImageProxy
-from flask import make_response
+from flask import make_response, abort
 
 import numpy as np
 
@@ -215,7 +215,7 @@ def zoomify_slide_gam(image_id, gam, image_table, color_enhance, tileGroup, tier
         image_id = int(image_id)
         color_enhance = int(color_enhance)
     except:
-        return json_response(CME.ERROR_PARAMS_INVALID)
+        return abort(500)
 
     # 查询图像存储路径
     try:
@@ -228,21 +228,20 @@ def zoomify_slide_gam(image_id, gam, image_table, color_enhance, tileGroup, tier
     except Exception as e:
         err_msg = "\n{}".format(traceback.format_exc())
         debug_logger.error(f"{err_msg}")
-        return "no file"
+        return abort(500)
     
     # 利用Zoomifyer读取WSI图片
     try:
-        temp_image_name = os.path.split(image_path)[1]
-        image_format = os.path.splitext(temp_image_name)[1]  # 获取图像文件后缀  
-        if image_format == ".svs":
-            zoom = slide_cache.get(image_path)
-            if zoom is None:
-                slide_cache.put(image_path)
-                zoom = slide_cache.get(image_path)
-                debug_logger.info(f"-缓存数量-:{slide_cache.size()}------")
-        else:
-            zoom = Zoomifyer(image_path)
-        # debug_logger.info(f"Attributes of slide_cache: {slide_cache.__dict__}")    
+        # temp_image_name = os.path.split(image_path)[1]
+        # image_format = os.path.splitext(temp_image_name)[1]  # 获取图像文件后缀  
+        # if image_format == ".svs":
+        #     zoom = slide_cache.get(image_path)
+        #     if zoom is None:
+        #         slide_cache.put(image_path)
+        #         zoom = slide_cache.get(image_path)
+        #         debug_logger.info(f"-缓存数量-:{slide_cache.size()}------")
+        # else:
+        zoom = Zoomifyer(image_path)
         # 获取tile_pixel
         resp_pixel = zoom.get_tile(tier, col, row, color_enhance)
         if format == 'jpg':
@@ -269,7 +268,8 @@ def zoomify_slide_gam(image_id, gam, image_table, color_enhance, tileGroup, tier
         return resp
     except Exception as e:
         debug_logger.info(f"------:{e}<>----Zoomifyer process error")
-        return "Zoomifyer process error"
+        return abort(500)
+        # return "Zoomifyer process error"
 
 # tb_sub_image 2 , tb_image  1
 @app.route('/showTileGamInv/<int:image_table>/<int:image_id>/<gam>/<color_enhance>/<tileGroup>/<int:tier>-<int:col>-<int:row>.<format>', methods=["GET"])
